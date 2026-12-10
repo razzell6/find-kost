@@ -1,9 +1,57 @@
+<<<<<<< Updated upstream
 import { useState, useEffect } from "react";
 import { supabase } from "../utils/supabase";
 import Navbar from "../components/Navbar";
 import KostCard from "../components/KostCard";
+=======
+import { useState } from 'react';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import KostCard from '../components/KostCard';
+>>>>>>> Stashed changes
+
+// Data dummy sementara murni di frontend
+const DATA_KOST_MASTER = [
+  {
+    id: 1,
+    title: "Kost Melati Indah",
+    type: "Campur",
+    location: "Jl. Sekaran Raya No. 12, Semarang",
+    price: 600000,
+    rating: 4.8,
+    jarak: 300,
+    kapasitas: 1,
+    facilities: ["AC 1 PK", "WiFi High-Speed", "Kamar Mandi Dalam", "Water Heater"],
+    image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    id: 2,
+    title: "Kost Putri Cantik",
+    type: "Putri",
+    location: "Jl. Pakintelan No 7",
+    price: 700000,
+    rating: 4.5,
+    jarak: 750,
+    kapasitas: 1,
+    facilities: ["AC 1 PK", "Kamar Mandi Dalam", "WiFi"],
+    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    id: 3,
+    title: "Kost Putra Nyaman",
+    type: "Putra",
+    location: "Jl. Patemon Raya",
+    price: 500000,
+    rating: 4.2,
+    jarak: 1200,
+    kapasitas: 1,
+    facilities: ["Kamar Mandi Luar", "WiFi", "Parkir Luas"],
+    image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=500&q=80"
+  }
+];
 
 export default function Home() {
+<<<<<<< Updated upstream
   const [kosts, setKosts] = useState([]);
   const [filteredKosts, setFilteredKosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -64,11 +112,15 @@ export default function Home() {
       }
     }
   }, []);
+=======
+  // Langsung menggunakan data dummy
+  const [kosts] = useState(DATA_KOST_MASTER);
+>>>>>>> Stashed changes
 
   return (
-    <div className="min-h-screen bg-slate-50 w-full block">
-      {/* NAVBAR */}
+    <div className="min-h-screen bg-slate-50">
       <Navbar />
+<<<<<<< Updated upstream
 
       {/* HERO SECTION / TEMPAT NYARI KOST */}
       <div className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-16 px-4 text-center block w-full">
@@ -261,6 +313,20 @@ export default function Home() {
           </div>
         </div>
       </footer>
+=======
+      
+      <main className="max-w-7xl mx-auto px-4 py-12">
+        <h2 className="text-2xl font-bold mb-6">Daftar Kost (Tampilan Dummy)</h2>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {kosts.map((kost) => (
+            <KostCard key={kost.id} kost={kost} />
+          ))}
+        </div>
+      </main>
+
+      <Footer />
+>>>>>>> Stashed changes
     </div>
   );
 }
